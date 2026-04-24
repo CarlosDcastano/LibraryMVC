@@ -1,0 +1,30 @@
+﻿@model LibraryMVC.Models.Loan
+
+<h2>Create Loan</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="UserId" class="form-label">User</label>
+        <select asp-for="UserId" class="form-select">
+            <option value="">-- Select User --</option>
+            @foreach (var user in ViewBag.Users)
+            {
+                <option value="@user.Id">@user.Name @user.LastName</option>
+            }
+        </select>
+        <span asp-validation-for="UserId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="BookId" class="form-label">Book</label>
+        <select asp-for="BookId" class="form-select">
+            <option value="">-- Select Book --</option>
+            @foreach (var book in ViewBag.Books)
+            {
+                <option value="@book.Id">@book.Title</option>
+            }
+        </select>
+        <span asp-validation-for="BookId" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

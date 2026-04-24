@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — LibraryMVC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+<nav>
+    <a class="nav-brand" asp-controller="Home" asp-action="Index">
+        ◆ <span>Library</span>MVC
+    </a>
+    <ul class="nav-links">
+        <li><a asp-controller="Users" asp-action="Index">Users</a></li>
+        <li><a asp-controller="Books" asp-action="Index">Books</a></li>
+        <li><a asp-controller="Loans" asp-action="Index">Loans</a></li>
+    </ul>
+</nav>
+
+<main>
+    @RenderBody()
+</main>
+
+<footer>
+    © @DateTime.Now.Year LibraryMVC — Library Administration System
+</footer>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

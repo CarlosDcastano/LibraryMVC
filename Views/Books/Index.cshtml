@@ -1,0 +1,35 @@
+﻿@model IEnumerable<LibraryMVC.Models.Book>
+
+<h2>Books</h2>
+<a asp-action="Create" class="btn btn-primary mb-3">New Book</a>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>ISBN</th>
+        <th>Publication Year</th>
+        <th>Stock</th>
+        <th>Entry Date</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var book in Model)
+    {
+        <tr>
+            <td>@book.Title</td>
+            <td>@book.Author</td>
+            <td>@book.ISBN</td>
+            <td>@book.PublicationYear</td>
+            <td>@book.Stock</td>
+            <td>@book.EntryDate.ToString("dd/MM/yyyy")</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-warning btn-sm">Edit</a>
+                <a asp-action="Delete" asp-route-id="@book.Id" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,18 @@
+﻿@* Views/Home/Index.cshtml *@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div style="text-align: center; padding: 4rem 2rem;">
+    <h1 style="font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 1rem;">
+        Library <span style="color: var(--accent);">Administration</span>
+    </h1>
+    <p style="color: var(--ink-muted); font-size: 1.1rem; margin-bottom: 2.5rem; max-width: 480px; margin-left: auto; margin-right: auto;">
+        Manage users, books and loans from one place.
+    </p>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a asp-controller="Users" asp-action="Index" class="btn btn-primary">Manage Users</a>
+        <a asp-controller="Books" asp-action="Index" class="btn btn-secondary">Manage Books</a>
+        <a asp-controller="Loans" asp-action="Index" class="btn btn-secondary">Manage Loans</a>
+    </div>
+</div>
